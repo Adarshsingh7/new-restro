@@ -15,7 +15,7 @@ const owner = {
   passwordConfirm: 'SpiceGarden@123',
   restroName: 'Spice Garden',
   restroAddress: '12 MG Road, Bengaluru',
-};http://localhost:5174/history
+};
 
 const img = (id) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=600&q=70`;

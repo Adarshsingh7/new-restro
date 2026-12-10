@@ -9,13 +9,13 @@ const {
 } = require('../utils/emailTemplate');
 
 // 1) Email transporter configuration
+const emailPort = Number(process.env.EMAIL_PORT) || 465;
 const config = {
-  service: 'gmail',
-  host: 'smtp.gmail.com',
-  port: 587,
-  secure: false, // Use `true` for port 465
+  host: process.env.EMAIL_HOST || 'smtp.hostinger.com',
+  port: emailPort,
+  secure: emailPort === 465, // SSL on 465, STARTTLS on 587
   auth: {
-    user: process.env.EMAIL,
+    user: process.env.EMAIL_USERNAME || process.env.EMAIL,
     pass: process.env.EMAIL_PASSWORD,
   },
 };
