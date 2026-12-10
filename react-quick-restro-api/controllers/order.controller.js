@@ -27,10 +27,18 @@ exports.sendMail = async (req, res, next) => {
   next();
 };
 
-const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID,
-  key_secret: process.env.RAZORPAY_KEY_SECRET,
-});
+// Created lazily so the server can start without Razorpay keys (payments disabled)
+let razorpayClient = null;
+const getRazorpay = () => {
+  if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) return null;
+  if (!razorpayClient) {
+    razorpayClient = new Razorpay({
+      key_id: process.env.RAZORPAY_KEY_ID,
+      key_secret: process.env.RAZORPAY_KEY_SECRET,
+    });
+  }
+  return razorpayClient;
+};
 
 exports.createRazorpayOrder = catchAsync(async (req, res, next) => {
   const { totalAmount } = req.body;
@@ -39,6 +47,13 @@ exports.createRazorpayOrder = catchAsync(async (req, res, next) => {
     return res
       .status(400)
       .json({ success: false, message: 'Amount is required' });
+  }
+
+  const razorpay = getRazorpay();
+  if (!razorpay) {
+    return res
+      .status(503)
+      .json({ success: false, message: 'Online payments are not configured' });
   }
 
   const order = await razorpay.orders.create({
