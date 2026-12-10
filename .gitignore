@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-ssr/
+dev-dist/
+mongo-data/
+.git.bak/
+*.log
+.env
+.env.*
+!.env.example
+config.env
+*.local
+uploads/
+.DS_Store
+!config.env.example
+!uploads/.gitkeep
